@@ -7,9 +7,9 @@
    Para mudar nome, preço ou foto, edite aqui.
    --------------------------------------------------------- */
 const COOKIES_AVULSOS = [
-    { nome: "Tradicional", preco: 5.00, foto: "images/cookie1.png" },
-    { nome: "Nutella",     preco: 7.00, foto: "images/cookie3.png" },
-    { nome: "M&M's",       preco: 6.00, foto: "images/cookie2.png" }
+    { nome: "Tradicional", preco: 6.00, foto: "images/cookie1.png" },
+    { nome: "Nutella",     preco: 8.00, foto: "images/cookie3.png" },
+    { nome: "M&M's",       preco: 7.00, foto: "images/cookie2.png" }
 ];
 
 /* ---------------------------------------------------------

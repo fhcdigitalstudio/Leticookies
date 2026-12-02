@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LetiCookies Premium</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>LetiCookies • Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,67 +18,62 @@
   </a>
   <nav>
     <a href="#home">Home</a>
-    <a href="#produtos">Produtos</a>
+    <a href="#produtos">Cardápio</a>
+    <a href="#cookies">Cookies</a>
     <a href="#sobre">Sobre</a>
     <a href="#instagram">Instagram</a>
     <a href="#contato">Pedido</a>
   </nav>
-  <button id="cart-button" class="cart-button">
+  <button id="cart-button" class="cart-button" aria-label="Abrir carrinho">
     🛒 <span id="cart-count" class="cart-count">0</span>
   </button>
+  <!-- Pisca-pisca (as lâmpadas são criadas pelo script.js) -->
+  <div id="luzes" class="luzes" aria-hidden="true"></div>
 </header>
 
-<!-- HERO COM CARROSSEL -->
+<!-- HERO -->
 <section id="home" class="hero">
-  <div class="carousel">
-    <!-- A classe 'active' indica a primeira foto a aparecer -->
-     <img src="images/cookie1.png" class="active" alt="Cookie Tradicional">
-    <img src="images/cookie2.png" alt="Cookie Nutella">
-    <img src="images/cookie3.png" alt="Cookie M&M's">
-  </div>
-  <div class="overlay"></div>
+  <canvas id="neve" class="neve-canvas" aria-hidden="true"></canvas>
+
   <div class="hero-content">
-    <h1>Leti Cookies</h1>
-    <p>Feitos para quem ama doce de verdade</p>
-    <a href="#produtos" class="btn">Ver cardápio</a>
+    <h1>Um Natal mais doce com a Leti Cookies</h1>
+    <p>Neste Natal, espalhe amor em forma de cookies! Escolha sua caixinha e encomende já.</p>
+    <a href="#produtos" class="btn btn-ouro">Ver cardápio natalino</a>
+  </div>
+
+  <!-- Bola de Natal pendurada com os cookies girando dentro -->
+  <div class="pendulo" aria-hidden="true">
+    <div class="fio"></div>
+    <div class="ornamento carousel">
+      <img src="images/caixa-2-cookies.jpg" class="active" alt="">
+      <img src="images/caixa-5-cookies.jpg" alt="">
+      <img src="images/cookie3.png" alt="">
+    </div>
   </div>
 </section>
 
 <!-- PRODUTOS -->
 <section id="produtos" class="produtos">
-  <h2>Mais vendidos</h2>
+  <h2>Cardápio natalino</h2>
+  <p class="produtos-sub">Escolha sua caixinha e encomende já!</p>
+  <!-- Os grupos e preços são criados pelo script.js a partir da lista CARDAPIO -->
+  <div id="cardapio" class="cardapio"></div>
+</section>
 
-  <div class="grid">
-    <div class="card destaque" data-product="Tradicional" data-price="5.00">
-      <img src="images/cookie1.png" alt="Cookie Tradicional">
-      <h3>Tradicional</h3>
-      <span>R$ 5,00</span>
-      <button class="btn add-to-cart">Adicionar ao Carrinho</button>
-    </div>
-
-    <div class="card destaque" data-product="Nutella" data-price="7.00">
-      <img src="images/cookie3.png" alt="Cookie Nutella">
-      <h3>Nutella</h3>
-      <span>R$ 7,00</span>
-      <button class="btn add-to-cart">Adicionar ao Carrinho</button>
-    </div>
-
-    <div class="card destaque" data-product="M&M's" data-price="6.00">
-      <img src="images/cookie2.png" alt="Cookie M&M's">
-      <h3>M&M's</h3>
-      <span>R$ 6,00</span>
-      <button class="btn add-to-cart">Adicionar ao Carrinho</button>
-    </div>
-  </div>
+<!-- COOKIES AVULSOS (os cards são gerados pelo script.js a partir da lista COOKIES_AVULSOS) -->
+<section id="cookies" class="cookies">
+  <h2>Nossos cookies</h2>
+  <p class="cookies-sub">Também vendemos unidades avulsas</p>
+  <div id="cookies-grid" class="grid"></div>
 </section>
 
 <!-- PROMO -->
 <section class="promo">
   <div class="promo-text">
-    <h2>Ganhe 5% OFF 🍪</h2><br>
-    <p>Somente em pedidos feito no site</p><br>
-    <p2>** Pedido mínimo de 5 cookies</p2>
-    <button onclick="document.getElementById('cart-button').click()" class="btn">Ver Carrinho</button>
+    <h2>Ganhe 5% OFF 🍪</h2>
+    <p>Somente em pedidos feitos no site</p>
+    <p class="promo-obs">** Pedido mínimo de 5 cookies</p>
+    <button onclick="document.getElementById('cart-button').click()" class="btn btn-ouro">Ver carrinho</button>
   </div>
 </section>
 
@@ -120,88 +117,91 @@
 
 <!-- DEPOIMENTOS -->
 <section class="depoimentos">
-  <h2>O que nossos clientes dizem:</h2>
-  <div class="depoimento">
-    <p>"Os melhores cookies que já comi! Super frescos e deliciosos."</p>
-    <cite>- Ana Silva</cite>
-  </div>
-  <div class="depoimento">
-    <p>"Entrega rápida e atendimento incrível. Recomendo!"</p>
-    <cite>- João Pereira</cite>
-  </div>
-  <div class="depoimento">
-    <p>"Variedade incrível e preços justos. Voltarei sempre!"</p>
-    <cite>- Maria Oliveira</cite>
+  <h2>O que nossos clientes dizem</h2>
+  <div class="depoimentos-lista">
+    <div class="depoimento">
+      <p>"Os melhores cookies que já comi! Super frescos e deliciosos."</p>
+      <cite>- Ana Silva</cite>
+    </div>
+    <div class="depoimento">
+      <p>"Entrega rápida e atendimento incrível. Recomendo!"</p>
+      <cite>- João Pereira</cite>
+    </div>
+    <div class="depoimento">
+      <p>"Variedade incrível e preços justos. Voltarei sempre!"</p>
+      <cite>- Maria Oliveira</cite>
+    </div>
   </div>
 </section>
 
 <section id="instagram" class="instagram-section">
-    <h2>Nos acompanhe no Instagram!</h2>
-    
-    <a href="https://www.instagram.com/leti.cookies/" class="btn btn-insta" target="_blank">
-        <img src="https://img.icons8.com/?size=100&id=Xy10Jcu1L2Su&format=png&color=ffffff" alt="Instagram">
-        @Leti.cookies
-    </a>
+  <h2>Nos acompanhe no Instagram!</h2>
 
-    <div class="insta-container">
-        <behold-widget feed-id="QN7nTFb1yRN2YHqFAcE4"></behold-widget>
-        <script>
-          (() => {
-            const d=document,s=d.createElement("script");s.type="module";
-            s.src="https://w.behold.so/widget.js";d.head.append(s);
-          })();
-        </script>
-    </div>
+  <a href="https://www.instagram.com/leti.cookies/" class="btn btn-insta" target="_blank" rel="noopener">
+    <img src="https://img.icons8.com/?size=100&id=Xy10Jcu1L2Su&format=png&color=ffffff" alt="Instagram">
+    @Leti.cookies
+  </a>
+
+  <div class="insta-container">
+    <behold-widget feed-id="QN7nTFb1yRN2YHqFAcE4"></behold-widget>
+    <script>
+      (() => {
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";d.head.append(s);
+      })();
+    </script>
+  </div>
 </section>
+
 <!-- CONTATO -->
 <section id="contato" class="contato">
   <h2>Faça seu pedido</h2>
-  <button id="open-cart-footer" class="btn" style="font-size: 16px; padding: 16px 32px;">
-    🛒 Abrir Carrinho
+  <button id="open-cart-footer" class="btn btn-ouro btn-grande">
+    🛒 Abrir carrinho
   </button>
 </section>
 
 <section id="localizacao" class="localizacao">
-  <h3>Estamos localizados no bairro do Belenzinho e realizamos entregas para toda a capital de São Paulo.</h3> <br>
-  <h5>O valor do frete é calculado por conta do cliente.</h5> <br> <br> 
+  <h3>Estamos localizados no bairro do Belenzinho e realizamos entregas para toda a capital de São Paulo.</h3>
+  <h5>O valor do frete é calculado por conta do cliente.</h5>
   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1293.1998159541824!2d-46.59072537961039!3d-23.54251945769577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5ed74407178f%3A0x8815f43931e081f7!2zQmVsw6lt!5e0!3m2!1spt-BR!2sbr!4v1778805127350!5m2!1spt-BR!2sbr"
-  width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> <br> <br>
+  width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa do Belenzinho"></iframe>
 </section>
 
 <!-- FOOTER -->
 <footer>
+  <p class="footer-natal">🎄 Boas festas! 🎄</p>
   <p>&copy; 2026 LetiCookies. Todos os direitos reservados.</p>
   <p>Desenvolvido por [Fernando Lembo] - Freelancer Especialista em Desenvolvimento Web</p>
   <p>Faça seu orçamento: </p>
   <div class="social">
-    <a href="https://wa.me/5511966043408" target="_blank">WhatsApp</a>
-    <a href="https://github.com/fernandolembo" target="_blank">GitHub</a>
-    <a href="https://linkedin.com/in/fernando-lembo/" target="_blank">LinkedIn</a>
+    <a href="https://wa.me/5511966043408" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://github.com/fernandolembo" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/fernando-lembo/" target="_blank" rel="noopener">LinkedIn</a>
     <p>fernandolembo33@hotmail.com</p>
   </div>
 </footer>
 
 <!-- Botão Voltar ao Topo -->
-<button id="back-to-top" class="back-to-top">↑</button>
+<button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo">↑</button>
 
-<!-- MODAL DO CARRINHO -->
+<!-- CARRINHO -->
 <div id="cart-modal" class="cart-modal">
-  <div class="cart-content">
+  <div class="cart-backdrop"></div>
+  <aside class="cart-content">
     <div class="cart-header">
-      <h2>Seu Carrinho 🛒</h2>
-      <button id="close-cart" class="close-btn">✕</button>
+      <h2>Seu carrinho 🎁</h2>
+      <button id="close-cart" class="close-btn" aria-label="Fechar carrinho">✕</button>
     </div>
-    <div id="cart-items" class="cart-items">
-      <!-- Itens adicionados aqui dinamicamente -->
-    </div>
+    <div id="cart-items" class="cart-items"></div>
     <div class="cart-footer">
       <div class="cart-total">
         <strong>Total: </strong>
         <span id="total-price">R$ 0,00</span>
       </div>
-      <button id="checkout-btn" class="btn btn-checkout">Finalizar Pedido no WhatsApp</button>
+      <button id="checkout-btn" class="btn btn-checkout">Finalizar pedido no WhatsApp</button>
     </div>
-  </div>
+  </aside>
 </div>
 
 <script src="script.js"></script>
